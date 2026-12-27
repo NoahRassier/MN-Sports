@@ -1,0 +1,39 @@
+name: Daily sports update
+
+on:
+  schedule:
+    - cron: "41 13 * * *" # 13:41 UTC, 7:41 am Central (8:41 am in summer)
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency: daily-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: python3 -m unittest
+      - name: Update scores and records
+        id: update
+        run: python3 tracker.py
+      - name: Commit and push
+        # Still save the other teams when one team's feed fails
+        if: ${{ !cancelled() && steps.update.outcome != 'skipped' }}
+        env:
+          # The repo owner's GitHub no-reply address, so commits count as theirs
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          git add -A data README.md
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Update Minnesota scores for $(TZ=America/Chicago date +%F)"
+            git push
+          fi

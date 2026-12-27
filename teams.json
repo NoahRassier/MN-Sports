@@ -1,0 +1,8 @@
+[
+  {"name": "Vikings", "sport": "football/nfl", "id": "16", "regulation_periods": 4},
+  {"name": "Twins", "sport": "baseball/mlb", "id": "9", "regulation_periods": 9},
+  {"name": "Wild", "sport": "hockey/nhl", "id": "30", "regulation_periods": 3},
+  {"name": "Timberwolves", "sport": "basketball/nba", "id": "16", "regulation_periods": 4},
+  {"name": "Gophers Football", "sport": "football/college-football", "id": "135", "regulation_periods": 4},
+  {"name": "Gophers Men's Basketball", "sport": "basketball/mens-college-basketball", "id": "135", "regulation_periods": 2}
+]
