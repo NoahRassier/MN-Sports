@@ -3,6 +3,8 @@
 Scores, records and upcoming games for Minnesota teams, updated every morning
 by a Python script running on GitHub Actions.
 
+**[See the win percentage charts](https://noahrassier.github.io/MN-Sports/)**
+
 **Last updated:** Dec 28, 2026
 
 ## Scoreboard
