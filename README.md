@@ -13,7 +13,7 @@ by a Python script running on GitHub Actions.
 |---|---|---|---|---|---|---|
 | **Vikings** | 2026 | 10-5 | 3rd in NFC North | L 10-17 vs Washington Commanders, Dec 26 | L2 | at New York Jets (Sun Jan 3, 12:00 PM CT) |
 | **Twins** | 2026 | 77-85 | 3rd in AL Cent | W 6-4 vs Texas Rangers, Sep 27 | W1 | at Kansas City Royals (Thu Mar 25, 3:10 PM CT) |
-| **Wild** | 2026-27 | 24-9-7 | 1st in Central Division | L 2-3 vs Winnipeg Jets, Dec 26 | L3 | vs Vegas Golden Knights (Mon Dec 28, 1:00 PM CT) |
+| **Wild** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | at Pittsburgh Penguins (Fri Jan 1, 5:00 PM CT) |
 | **Timberwolves** | 2026-27 | 21-12 | 1st in Northwest Division | L 104-105 at Golden State Warriors, Dec 27 | L2 | at Denver Nuggets (Mon Dec 28, 9:30 PM CT) |
 | **Gophers Football** | 2026 | 6-7 | 9th in Big Ten | L 3-24 at UCF Knights, Dec 26 | L2 | None scheduled |
 | **Gophers Men's Basketball** | 2026-27 | 9-4 | 14th in Big Ten | W 113-59 vs Alcorn State Braves, Dec 20 | W2 | vs UTSA Roadrunners (Tue Dec 29, 7:00 PM CT) |
@@ -22,6 +22,7 @@ by a Python script running on GitHub Actions.
 
 | Date | Team | Result |
 |---|---|---|
+| Dec 28 | Wild | W 4-3 (OT) vs Vegas Golden Knights |
 | Dec 27 | Timberwolves | L 104-105 at Golden State Warriors |
 | Dec 26 | Wild | L 2-3 vs Winnipeg Jets |
 | Dec 26 | Vikings | L 10-17 vs Washington Commanders |
@@ -33,11 +34,10 @@ by a Python script running on GitHub Actions.
 | Dec 20 | Vikings | L 24-27 vs Detroit Lions |
 | Dec 20 | Gophers Men's Basketball | W 113-59 vs Alcorn State Braves |
 | Dec 19 | Wild | L 3-4 (OT) vs Montreal Canadiens |
-| Dec 18 | Wild | W 3-2 vs Anaheim Ducks |
 
 ## Data
 
-- [`data/games.csv`](data/games.csv): every finished game (276 so far)
+- [`data/games.csv`](data/games.csv): every finished game (277 so far)
 - [`data/daily_records.csv`](data/daily_records.csv): each team's record, day by day
 
 Preseason games are left out. Dates and times are Central.
