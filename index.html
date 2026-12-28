@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minnesota Sports Tracker</title>
+<meta name="description" content="Daily records, results and win percentage charts for Minnesota teams.">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f6f6f4; --surface: #ffffff; --text: #191919; --muted: #666666;
+  --grid: #e6e6e3; --half: #a8a8a4; --series: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101010; --surface: #191919; --text: #efefef; --muted: #9c9c9c;
+    --grid: #2d2d2d; --half: #666666; --series: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0; }
+p { margin: 0; }
+a { color: var(--series); }
+.muted { color: var(--muted); }
+.cards {
+  display: grid; gap: 16px; margin: 24px 0 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.card { background: var(--surface); border-radius: 10px; padding: 16px; min-width: 0; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.record { font-size: 22px; font-weight: 650; white-space: nowrap; }
+.sub { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.plot { position: relative; margin: 14px 0 10px; }
+svg { display: block; width: 100%; height: 170px; touch-action: pan-y; border-radius: 4px; }
+svg:focus-visible, select:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+svg text { font-size: 11px; fill: var(--muted); }
+svg .end { font-size: 12px; font-weight: 650; fill: var(--text); }
+.tip {
+  position: absolute; top: 0; pointer-events: none; width: max-content; max-width: 210px;
+  background: var(--surface); border: 1px solid var(--grid); border-radius: 6px;
+  padding: 6px 9px; font-size: 12px; box-shadow: 0 3px 12px rgb(0 0 0 / .16);
+}
+.tip strong { display: block; font-size: 14px; }
+dl { display: grid; grid-template-columns: 40px 1fr; gap: 3px 8px; margin: 0; font-size: 13px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--half); border-radius: 6px; padding: 6px 8px; }
+.scroll { overflow: auto; max-height: 520px; background: var(--surface); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 550; }
+footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Minnesota Sports Tracker</h1>
+  <p class="muted" id="status" role="status">Loading scores…</p>
+  <section class="cards" id="cards" aria-label="Teams"></section>
+  <section id="results" hidden>
+    <div class="bar">
+      <h2>All results</h2>
+      <label>Team <select id="filter"><option value="">All teams</option></select></label>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="All results table">
+      <table>
+        <thead><tr><th>Date</th><th>Team</th><th>Result</th><th>Opponent</th><th>Win % after</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    Charts show win percentage after each game of the season; the dashed line is 50%.
+    Overtime losses count as losses and ties as half a win. Preseason is left out. Times are Central.
+    <a href="https://github.com/NoahRassier/MN-Sports">Code and data on GitHub</a>.
+    Not affiliated with ESPN or any team.
+  </footer>
+</main>
+<script>
+const RAW = "https://raw.githubusercontent.com/NoahRassier/MN-Sports/main/";
+const SVG = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+// All text goes in through textContent, so data can never be read as HTML
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function shape(parent, tag, attrs, text) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text != null) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function parseCSV(text) {
+  const rows = [[]];
+  let cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += c; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { rows.at(-1).push(cell); cell = ""; }
+    else if (c === "\n") { rows.at(-1).push(cell); cell = ""; rows.push([]); }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || rows.at(-1).length) rows.at(-1).push(cell);
+  const [head, ...body] = rows.filter(r => r.length);
+  return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+
+// The live site reads the newest files straight from the repo, so daily data
+// shows up without waiting for the site to rebuild. Elsewhere, use local files.
+async function load(path) {
+  const sources = location.hostname.endsWith("github.io") ? [RAW + path, path] : [path];
+  for (const url of sources) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return await response.text();
+    } catch { /* try the next source */ }
+  }
+  throw new Error("Could not load " + path);
+}
+
+const toDate = iso => new Date(iso + "T12:00:00");
+const day = iso => toDate(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const percent = p => Math.round(p * 100) + "%";
+const versus = g => (g.home_away === "home" ? "vs " : "at ") + g.opponent;
+const score = g => `${g.result} ${g.team_score}-${g.opp_score}` +
+  (g.extra_time ? (g.team === "Twins" ? " (extras)" : " (OT)") : "");
+
+// Adds the running win percentage to every game, restarting each season
+function addWinPercent(games) {
+  const totals = {};
+  for (const g of games) {
+    const t = totals[g.team + "|" + g.season] ??= { wins: 0, played: 0 };
+    t.played++;
+    t.wins += g.result === "W" ? 1 : g.result === "T" ? 0.5 : 0;
+    g.pct = t.wins / t.played;
+  }
+}
+
+function drawChart(plot, games, name) {
+  const svg = shape(plot, "svg", { tabindex: 0, role: "img",
+    "aria-label": `${name} win percentage by game, now ${percent(games.at(-1).pct)}. ` +
+      "Use the left and right arrow keys to step through games." });
+  const tip = make("div", null, "tip");
+  tip.hidden = true;
+  tip.setAttribute("aria-live", "polite");
+  plot.append(tip);
+  let selected = null, points = [], cross, dot, width = 0;
+
+  function draw() {
+    width = plot.clientWidth;
+    const height = 170, left = 34, right = 42, top = 10, bottom = 24;
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const start = +toDate(games[0].date), end = +toDate(games.at(-1).date);
+    const x = iso => end === start ? (left + width - right) / 2
+      : left + (toDate(iso) - start) / (end - start) * (width - left - right);
+    const y = p => top + (1 - p) * (height - top - bottom);
+    for (const p of [0, 0.5, 1]) {
+      shape(svg, "line", { x1: left, x2: width - right, y1: y(p), y2: y(p),
+        stroke: p === 0.5 ? "var(--half)" : "var(--grid)",
+        ...(p === 0.5 && { "stroke-dasharray": "4 4" }) });
+      shape(svg, "text", { x: left - 6, y: y(p) + 4, "text-anchor": "end" }, percent(p));
+    }
+    shape(svg, "text", { x: left, y: height - 6 }, day(games[0].date));
+    if (end !== start) {
+      shape(svg, "text", { x: width - right, y: height - 6, "text-anchor": "end" }, day(games.at(-1).date));
+    }
+    points = games.map(g => ({ x: x(g.date), y: y(g.pct) }));
+    cross = shape(svg, "line", { y1: top, y2: height - bottom, stroke: "var(--muted)", visibility: "hidden" });
+    shape(svg, "polyline", { points: points.map(p => `${p.x},${p.y}`).join(" "), fill: "none",
+      stroke: "var(--series)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    const last = points.at(-1);
+    const ring = { r: 4.5, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 2 };
+    shape(svg, "circle", { cx: last.x, cy: last.y, ...ring });
+    shape(svg, "text", { x: last.x + 8, y: last.y + 4, class: "end" }, percent(games.at(-1).pct));
+    dot = shape(svg, "circle", { ...ring, visibility: "hidden" });
+    if (selected !== null) select(selected);
+  }
+
+  function select(index) {
+    selected = index;
+    const game = games[index], point = points[index];
+    cross.setAttribute("x1", point.x);
+    cross.setAttribute("x2", point.x);
+    dot.setAttribute("cx", point.x);
+    dot.setAttribute("cy", point.y);
+    cross.setAttribute("visibility", "visible");
+    dot.setAttribute("visibility", "visible");
+    tip.replaceChildren(make("strong", percent(game.pct)), make("div", `${score(game)} ${versus(game)}`),
+      make("div", `${day(game.date)}, game ${index + 1}`, "muted"));
+    tip.hidden = false;
+    const room = tip.offsetWidth;
+    const side = point.x + 12 + room <= width ? point.x + 12 : point.x - 12 - room;
+    tip.style.left = Math.max(0, Math.min(side, width - room)) + "px";
+    // Sit on the side of the plot the line is not using
+    tip.style.top = (point.y > 78 ? 0 : 88) + "px";
+  }
+  function clear() {
+    selected = null;
+    tip.hidden = true;
+    cross.setAttribute("visibility", "hidden");
+    dot.setAttribute("visibility", "hidden");
+  }
+  function follow(event) {
+    const px = event.clientX - svg.getBoundingClientRect().left;
+    let best = 0;
+    points.forEach((p, i) => { if (Math.abs(p.x - px) <= Math.abs(points[best].x - px)) best = i; });
+    select(best);
+  }
+  svg.addEventListener("pointermove", follow);
+  svg.addEventListener("pointerdown", follow);
+  svg.addEventListener("pointerleave", clear);
+  svg.addEventListener("focus", () => { if (selected === null) select(games.length - 1); });
+  svg.addEventListener("blur", clear);
+  svg.addEventListener("keydown", event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    select(Math.max(0, Math.min(games.length - 1, (selected ?? games.length - 1) + step)));
+  });
+  new ResizeObserver(() => { if (plot.clientWidth !== width) draw(); }).observe(plot);
+  draw();
+}
+
+function addCard(name, info, played) {
+  const card = make("article", null, "card");
+  $("cards").append(card);
+  const top = make("div", null, "top");
+  top.append(make("h2", name), make("span", info.record || "-", "record"));
+  const sub = make("div", null, "sub");
+  sub.append(make("span", info.standing), make("span", info.season));
+  const plot = make("div", null, "plot");
+  card.append(top, sub, plot);
+
+  const last = played.at(-1);
+  const season = played.filter(g => g.season === last?.season);
+  if (season.length) drawChart(plot, season, name);
+  else plot.append(make("p", "No games yet this season.", "muted"));
+
+  const facts = make("dl");
+  facts.append(make("dt", "Last"), make("dd", last ? `${score(last)} ${versus(last)}, ${day(last.date)}` : "-"),
+    make("dt", "Next"), make("dd", info.next_game || "None scheduled"));
+  card.append(facts);
+}
+
+function fillTable(games) {
+  const team = $("filter").value;
+  $("rows").replaceChildren(...games.filter(g => !team || g.team === team).reverse().map(g => {
+    const row = make("tr");
+    row.append(make("td", `${day(g.date)}, ${g.date.slice(0, 4)}`), make("td", g.team),
+      make("td", score(g)), make("td", versus(g)), make("td", percent(g.pct)));
+    return row;
+  }));
+}
+
+async function main() {
+  const [teamText, gameText, dailyText] = await Promise.all(
+    ["teams.json", "data/games.csv", "data/daily_records.csv"].map(load));
+  const games = parseCSV(gameText), daily = parseCSV(dailyText);
+  addWinPercent(games);
+  for (const { name } of JSON.parse(teamText)) {
+    const info = daily.findLast(r => r.team === name);
+    if (!info) continue;
+    addCard(name, info, games.filter(g => g.team === name));
+    $("filter").append(new Option(name, name));
+  }
+  fillTable(games);
+  $("filter").addEventListener("change", () => fillTable(games));
+  $("results").hidden = false;
+  const updated = daily.at(-1).date;
+  $("status").textContent = `Updated ${day(updated)}, ${updated.slice(0, 4)}. ${games.length} games tracked.`;
+}
+main().catch(error => {
+  console.error(error);
+  $("status").textContent = "The scores couldn't be loaded. Please refresh to try again.";
+});
+</script>
+</body>
+</html>

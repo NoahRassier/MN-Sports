@@ -2,7 +2,11 @@ name: Daily sports update
 
 on:
   schedule:
-    - cron: "41 13 * * *" # 13:41 UTC, 7:41 am Central (8:41 am in summer)
+    # GitHub can start scheduled runs hours late or skip them, so there are
+    # three tries a day. Later ones only commit if something changed.
+    - cron: "41 10 * * *" # 4:41 am Central (5:41 am in summer)
+    - cron: "41 13 * * *" # 7:41 am Central
+    - cron: "41 17 * * *" # 11:41 am Central
   workflow_dispatch: # adds a "Run workflow" button
 
 permissions:

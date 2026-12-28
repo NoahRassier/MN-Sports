@@ -181,6 +181,8 @@ def build_readme(teams, games, daily):
         "Scores, records and upcoming games for Minnesota teams, updated every morning",
         "by a Python script running on GitHub Actions.",
         "",
+        "**[See the win percentage charts](https://noahrassier.github.io/MN-Sports/)**",
+        "",
         f"**Last updated:** {short_date(updated)}, {updated[:4]}",
         "",
         "## Scoreboard",
