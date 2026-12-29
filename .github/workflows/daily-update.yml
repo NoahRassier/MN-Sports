@@ -2,11 +2,9 @@ name: Daily sports update
 
 on:
   schedule:
-    # GitHub can start scheduled runs hours late or skip them, so there are
-    # three tries a day. Later ones only commit if something changed.
-    - cron: "41 10 * * *" # 4:41 am Central (5:41 am in summer)
-    - cron: "41 13 * * *" # 7:41 am Central
-    - cron: "41 17 * * *" # 11:41 am Central
+    # GitHub often starts scheduled runs many hours late, so this asks for one
+    # every three hours. A run only commits if something changed.
+    - cron: "41 1-22/3 * * *"
   workflow_dispatch: # adds a "Run workflow" button
 
 permissions:
@@ -28,6 +26,7 @@ jobs:
         # Still save the other teams when one team's feed fails
         if: ${{ !cancelled() && steps.update.outcome != 'skipped' }}
         env:
+          TZ: America/Chicago # so late runs count toward the right local day
           # The repo owner's GitHub no-reply address, so commits count as theirs
           OWNER: ${{ github.repository_owner }}
           OWNER_ID: ${{ github.repository_owner_id }}

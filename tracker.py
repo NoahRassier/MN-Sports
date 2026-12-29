@@ -178,7 +178,7 @@ def build_readme(teams, games, daily):
     lines = [
         "# Minnesota Sports Tracker",
         "",
-        "Scores, records and upcoming games for Minnesota teams, updated every morning",
+        "Scores, records and upcoming games for Minnesota teams, updated every day",
         "by a Python script running on GitHub Actions.",
         "",
         "**[See the win percentage charts](https://noahrassier.github.io/MN-Sports/)**",
