@@ -5,7 +5,7 @@ by a Python script running on GitHub Actions.
 
 **[See the win percentage charts](https://noahrassier.github.io/MN-Sports/)**
 
-**Last updated:** Dec 29, 2026
+**Last updated:** Dec 30, 2026
 
 ## Scoreboard
 
@@ -16,12 +16,13 @@ by a Python script running on GitHub Actions.
 | **Wild** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | at Pittsburgh Penguins (Fri Jan 1, 5:00 PM CT) |
 | **Timberwolves** | 2026-27 | 22-12 | 1st in Northwest Division | W 113-101 at Denver Nuggets, Dec 28 | W1 | vs Denver Nuggets (Thu Dec 31, 3:00 PM CT) |
 | **Gophers Football** | 2026 | 6-7 | 9th in Big Ten | L 3-24 at UCF Knights, Dec 26 | L2 | None scheduled |
-| **Gophers Men's Basketball** | 2026-27 | 9-4 | 14th in Big Ten | W 113-59 vs Alcorn State Braves, Dec 20 | W2 | vs UTSA Roadrunners (Tue Dec 29, 7:00 PM CT) |
+| **Gophers Men's Basketball** | 2026-27 | 10-4 | 14th in Big Ten | W 91-56 vs UTSA Roadrunners, Dec 29 | W3 | at Northwestern Wildcats (Sun Jan 3, 6:30 PM CT) |
 
 ## Latest results
 
 | Date | Team | Result |
 |---|---|---|
+| Dec 29 | Gophers Men's Basketball | W 91-56 vs UTSA Roadrunners |
 | Dec 28 | Wild | W 4-3 (OT) vs Vegas Golden Knights |
 | Dec 28 | Timberwolves | W 113-101 at Denver Nuggets |
 | Dec 27 | Timberwolves | L 104-105 at Golden State Warriors |
@@ -33,11 +34,10 @@ by a Python script running on GitHub Actions.
 | Dec 22 | Wild | L 3-9 vs Los Angeles Kings |
 | Dec 21 | Timberwolves | L 113-119 vs Phoenix Suns |
 | Dec 20 | Vikings | L 24-27 vs Detroit Lions |
-| Dec 20 | Gophers Men's Basketball | W 113-59 vs Alcorn State Braves |
 
 ## Data
 
-- [`data/games.csv`](data/games.csv): every finished game (278 so far)
+- [`data/games.csv`](data/games.csv): every finished game (279 so far)
 - [`data/daily_records.csv`](data/daily_records.csv): each team's record, day by day
 
 Preseason games are left out. Dates and times are Central.
