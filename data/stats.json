@@ -1,0 +1,567 @@
+{
+  "Vikings": {
+    "season": "2026",
+    "groups": [
+      {
+        "title": "Offense",
+        "stats": [
+          {
+            "label": "Points per game",
+            "value": "19.2"
+          },
+          {
+            "label": "Passing yards per game",
+            "value": "195.7"
+          },
+          {
+            "label": "Rushing yards per game",
+            "value": "104.1"
+          },
+          {
+            "label": "Third-down conversions",
+            "value": "36.2%"
+          }
+        ]
+      },
+      {
+        "title": "Defense",
+        "stats": [
+          {
+            "label": "Points allowed per game",
+            "value": "16.3"
+          },
+          {
+            "label": "Passing yards allowed per game",
+            "value": "172.0"
+          },
+          {
+            "label": "Rushing yards allowed per game",
+            "value": "112.1"
+          },
+          {
+            "label": "Sacks",
+            "value": "52"
+          },
+          {
+            "label": "Interceptions",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "title": "Turnovers",
+        "stats": [
+          {
+            "label": "Takeaways",
+            "value": "23"
+          },
+          {
+            "label": "Giveaways",
+            "value": "20"
+          },
+          {
+            "label": "Turnover margin",
+            "value": "+3"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Passing",
+        "player": "Kirk Cousins",
+        "value": "180/258, 1769 yds, 8 TD, 9 INT"
+      },
+      {
+        "label": "Rushing",
+        "player": "Aaron Jones Sr.",
+        "value": "185 car, 784 yds, 5 TD"
+      },
+      {
+        "label": "Receiving",
+        "player": "Justin Jefferson",
+        "value": "89 rec, 1042 yds, 6 TD"
+      },
+      {
+        "label": "Tackles",
+        "player": "Blake Cashman",
+        "value": "116"
+      },
+      {
+        "label": "Sacks",
+        "player": "Andrew Van Ginkel",
+        "value": "10"
+      },
+      {
+        "label": "Interceptions",
+        "player": "Byron Murphy Jr.",
+        "value": "5"
+      }
+    ]
+  },
+  "Twins": {
+    "season": "2026",
+    "groups": [
+      {
+        "title": "Hitting",
+        "stats": [
+          {
+            "label": "Batting average",
+            "value": ".245"
+          },
+          {
+            "label": "On-base percentage",
+            "value": ".317"
+          },
+          {
+            "label": "OPS",
+            "value": ".720"
+          },
+          {
+            "label": "Home runs",
+            "value": "187"
+          },
+          {
+            "label": "Runs per game",
+            "value": "4.56"
+          },
+          {
+            "label": "Stolen bases",
+            "value": "91"
+          }
+        ]
+      },
+      {
+        "title": "Pitching",
+        "stats": [
+          {
+            "label": "ERA",
+            "value": "4.56"
+          },
+          {
+            "label": "WHIP",
+            "value": "1.36"
+          },
+          {
+            "label": "Strikeouts",
+            "value": "1381"
+          },
+          {
+            "label": "Walks",
+            "value": "581"
+          },
+          {
+            "label": "Saves",
+            "value": "45"
+          }
+        ]
+      },
+      {
+        "title": "Fielding",
+        "stats": [
+          {
+            "label": "Fielding percentage",
+            "value": ".987"
+          },
+          {
+            "label": "Errors",
+            "value": "73"
+          },
+          {
+            "label": "Double plays",
+            "value": "256"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Batting average",
+        "player": "Luke Keaschall",
+        "value": ".282"
+      },
+      {
+        "label": "Home runs",
+        "player": "Kody Clemens",
+        "value": "27"
+      },
+      {
+        "label": "RBI",
+        "player": "Josh Bell",
+        "value": "96"
+      },
+      {
+        "label": "ERA",
+        "player": "Taj Bradley",
+        "value": "3.73"
+      },
+      {
+        "label": "Strikeouts",
+        "player": "Taj Bradley",
+        "value": "205"
+      },
+      {
+        "label": "Saves",
+        "player": "Yoendrys Gomez",
+        "value": "21"
+      }
+    ]
+  },
+  "Wild": {
+    "season": "2026-27",
+    "groups": [
+      {
+        "title": "Offense",
+        "stats": [
+          {
+            "label": "Goals per game",
+            "value": "3.44"
+          },
+          {
+            "label": "Shots per game",
+            "value": "29.32"
+          },
+          {
+            "label": "Shooting percentage",
+            "value": "11.7%"
+          },
+          {
+            "label": "Power-play goals",
+            "value": "31"
+          }
+        ]
+      },
+      {
+        "title": "Defense and goaltending",
+        "stats": [
+          {
+            "label": "Goals against per game",
+            "value": "2.71"
+          },
+          {
+            "label": "Shots against per game",
+            "value": "24.98"
+          },
+          {
+            "label": "Save percentage",
+            "value": ".892"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Goals",
+        "player": "Kirill Kaprizov",
+        "value": "23"
+      },
+      {
+        "label": "Assists",
+        "player": "Kirill Kaprizov",
+        "value": "35"
+      },
+      {
+        "label": "Points",
+        "player": "Kirill Kaprizov",
+        "value": "58"
+      },
+      {
+        "label": "Plus/minus",
+        "player": "Matt Boldy",
+        "value": "+22"
+      },
+      {
+        "label": "Save percentage",
+        "player": "Jesper Wallstedt",
+        "value": ".904"
+      }
+    ]
+  },
+  "Timberwolves": {
+    "season": "2026-27",
+    "groups": [
+      {
+        "title": "Scoring and shooting",
+        "stats": [
+          {
+            "label": "Points per game",
+            "value": "114.9"
+          },
+          {
+            "label": "Field goals",
+            "value": "47.9%"
+          },
+          {
+            "label": "3-pointers",
+            "value": "38.1%"
+          },
+          {
+            "label": "Free throws",
+            "value": "67.9%"
+          }
+        ]
+      },
+      {
+        "title": "Rebounds and ball control",
+        "stats": [
+          {
+            "label": "Rebounds per game",
+            "value": "46.6"
+          },
+          {
+            "label": "Assists per game",
+            "value": "26.1"
+          },
+          {
+            "label": "Turnovers per game",
+            "value": "15.2"
+          },
+          {
+            "label": "Assist-to-turnover ratio",
+            "value": "1.7"
+          }
+        ]
+      },
+      {
+        "title": "Defense",
+        "stats": [
+          {
+            "label": "Points allowed per game",
+            "value": "108.3"
+          },
+          {
+            "label": "Steals per game",
+            "value": "8.1"
+          },
+          {
+            "label": "Blocks per game",
+            "value": "5.1"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Points per game",
+        "player": "LaMelo Ball",
+        "value": "18.8"
+      },
+      {
+        "label": "Points per game, too few games to qualify",
+        "player": "Anthony Edwards",
+        "value": "33.2"
+      },
+      {
+        "label": "Rebounds per game",
+        "player": "Rudy Gobert",
+        "value": "10.9"
+      },
+      {
+        "label": "Assists per game",
+        "player": "LaMelo Ball",
+        "value": "6.4"
+      },
+      {
+        "label": "Steals per game",
+        "player": "LaMelo Ball",
+        "value": "1.4"
+      },
+      {
+        "label": "Blocks per game",
+        "player": "Joan Beringer",
+        "value": "1.4"
+      }
+    ]
+  },
+  "Gophers Football": {
+    "season": "2026",
+    "groups": [
+      {
+        "title": "Offense",
+        "stats": [
+          {
+            "label": "Points per game",
+            "value": "20.3"
+          },
+          {
+            "label": "Passing yards per game",
+            "value": "193.5"
+          },
+          {
+            "label": "Rushing yards per game",
+            "value": "88.9"
+          },
+          {
+            "label": "Third-down conversions",
+            "value": "29.4%"
+          }
+        ]
+      },
+      {
+        "title": "Defense",
+        "stats": [
+          {
+            "label": "Points allowed per game",
+            "value": "23.8"
+          },
+          {
+            "label": "Passing yards allowed per game",
+            "value": "191.6"
+          },
+          {
+            "label": "Rushing yards allowed per game",
+            "value": "154.2"
+          },
+          {
+            "label": "Sacks",
+            "value": "26"
+          },
+          {
+            "label": "Interceptions",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "title": "Turnovers",
+        "stats": [
+          {
+            "label": "Takeaways",
+            "value": "19"
+          },
+          {
+            "label": "Giveaways",
+            "value": "14"
+          },
+          {
+            "label": "Turnover margin",
+            "value": "+5"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Passing",
+        "player": "Drake Lindsey",
+        "value": "233/391, 2310 yds, 15 TD, 7 INT"
+      },
+      {
+        "label": "Rushing",
+        "player": "TJ Thomas",
+        "value": "91 car, 493 yds, 1 TD"
+      },
+      {
+        "label": "Receiving",
+        "player": "Javon Tracy",
+        "value": "64 rec, 616 yds, 3 TD"
+      },
+      {
+        "label": "Tackles",
+        "player": "Maverick Baranowski",
+        "value": "97"
+      },
+      {
+        "label": "Sacks",
+        "player": "TJ Bush Jr.",
+        "value": "6"
+      },
+      {
+        "label": "Interceptions",
+        "player": "Maverick Baranowski",
+        "value": "3"
+      }
+    ]
+  },
+  "Gophers Men's Basketball": {
+    "season": "2026-27",
+    "groups": [
+      {
+        "title": "Scoring and shooting",
+        "stats": [
+          {
+            "label": "Points per game",
+            "value": "81.0"
+          },
+          {
+            "label": "Field goals",
+            "value": "51.3%"
+          },
+          {
+            "label": "3-pointers",
+            "value": "40.6%"
+          },
+          {
+            "label": "Free throws",
+            "value": "73.3%"
+          }
+        ]
+      },
+      {
+        "title": "Rebounds and ball control",
+        "stats": [
+          {
+            "label": "Rebounds per game",
+            "value": "37.1"
+          },
+          {
+            "label": "Assists per game",
+            "value": "22.5"
+          },
+          {
+            "label": "Turnovers per game",
+            "value": "12.0"
+          },
+          {
+            "label": "Assist-to-turnover ratio",
+            "value": "1.9"
+          }
+        ]
+      },
+      {
+        "title": "Defense",
+        "stats": [
+          {
+            "label": "Points allowed per game",
+            "value": "65.9"
+          },
+          {
+            "label": "Steals per game",
+            "value": "6.2"
+          },
+          {
+            "label": "Blocks per game",
+            "value": "3.1"
+          }
+        ]
+      }
+    ],
+    "leaders": [
+      {
+        "label": "Points per game",
+        "player": "Jaylen Crocker-Johnson",
+        "value": "16.4"
+      },
+      {
+        "label": "Rebounds per game",
+        "player": "Jaylen Crocker-Johnson",
+        "value": "6.5"
+      },
+      {
+        "label": "Assists per game",
+        "player": "Kyan Evans",
+        "value": "7.0"
+      },
+      {
+        "label": "Steals per game",
+        "player": "Kyan Evans",
+        "value": "1.7"
+      },
+      {
+        "label": "Blocks per game",
+        "player": "Malick Kordel",
+        "value": "1.1"
+      }
+    ]
+  }
+}

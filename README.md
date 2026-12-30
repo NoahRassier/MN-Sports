@@ -3,7 +3,7 @@
 Scores, records and upcoming games for Minnesota teams, updated every day
 by a Python script running on GitHub Actions.
 
-**[See the win percentage charts](https://noahrassier.github.io/MN-Sports/)**
+**[See charts, team stats and player leaders](https://noahrassier.github.io/MN-Sports/)**
 
 **Last updated:** Dec 30, 2026
 
@@ -11,12 +11,12 @@ by a Python script running on GitHub Actions.
 
 | Team | Season | Record | Standing | Last result | Streak | Next game |
 |---|---|---|---|---|---|---|
-| **Vikings** | 2026 | 10-5 | 3rd in NFC North | L 10-17 vs Washington Commanders, Dec 26 | L2 | at New York Jets (Sun Jan 3, 12:00 PM CT) |
-| **Twins** | 2026 | 77-85 | 3rd in AL Cent | W 6-4 vs Texas Rangers, Sep 27 | W1 | at Kansas City Royals (Thu Mar 25, 3:10 PM CT) |
-| **Wild** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | at Pittsburgh Penguins (Fri Jan 1, 5:00 PM CT) |
-| **Timberwolves** | 2026-27 | 22-12 | 1st in Northwest Division | W 113-101 at Denver Nuggets, Dec 28 | W1 | vs Denver Nuggets (Thu Dec 31, 3:00 PM CT) |
-| **Gophers Football** | 2026 | 6-7 | 9th in Big Ten | L 3-24 at UCF Knights, Dec 26 | L2 | None scheduled |
-| **Gophers Men's Basketball** | 2026-27 | 10-4 | 14th in Big Ten | W 91-56 vs UTSA Roadrunners, Dec 29 | W3 | at Northwestern Wildcats (Sun Jan 3, 6:30 PM CT) |
+| **[Vikings](https://noahrassier.github.io/MN-Sports/#vikings)** | 2026 | 10-5 | 3rd in NFC North | L 10-17 vs Washington Commanders, Dec 26 | L2 | at New York Jets (Sun Jan 3, 12:00 PM CT) |
+| **[Twins](https://noahrassier.github.io/MN-Sports/#twins)** | 2026 | 77-85 | 3rd in AL Cent | W 6-4 vs Texas Rangers, Sep 27 | W1 | at Kansas City Royals (Thu Mar 25, 3:10 PM CT) |
+| **[Wild](https://noahrassier.github.io/MN-Sports/#wild)** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | at Pittsburgh Penguins (Fri Jan 1, 5:00 PM CT) |
+| **[Timberwolves](https://noahrassier.github.io/MN-Sports/#timberwolves)** | 2026-27 | 22-12 | 1st in Northwest Division | W 113-101 at Denver Nuggets, Dec 28 | W1 | vs Denver Nuggets (Thu Dec 31, 3:00 PM CT) |
+| **[Gophers Football](https://noahrassier.github.io/MN-Sports/#gophers-football)** | 2026 | 6-7 | 9th in Big Ten | L 3-24 at UCF Knights, Dec 26 | L2 | None scheduled |
+| **[Gophers Men's Basketball](https://noahrassier.github.io/MN-Sports/#gophers-mens-basketball)** | 2026-27 | 10-4 | 14th in Big Ten | W 91-56 vs UTSA Roadrunners, Dec 29 | W3 | at Northwestern Wildcats (Sun Jan 3, 6:30 PM CT) |
 
 ## Latest results
 
@@ -39,6 +39,7 @@ by a Python script running on GitHub Actions.
 
 - [`data/games.csv`](data/games.csv): every finished game (279 so far)
 - [`data/daily_records.csv`](data/daily_records.csv): each team's record, day by day
+- [`data/stats.json`](data/stats.json): season stats and player leaders
 
 Preseason games are left out. Dates and times are Central.
 
