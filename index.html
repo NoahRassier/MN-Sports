@@ -34,10 +34,32 @@ a { color: var(--series); }
 }
 .card { background: var(--surface); border-radius: 10px; padding: 16px; min-width: 0; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card.team { position: relative; }
+.card h2 a { color: inherit; text-decoration: none; }
+.card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.card h2 a:focus-visible { outline: none; }
+.card h2 a:focus-visible::after { outline: 2px solid var(--series); outline-offset: 2px; }
+.card.team:hover { box-shadow: 0 0 0 1px var(--half); }
+.card.team .plot { z-index: 1; } /* keep the chart usable above the card link */
+.more { margin-top: 10px; font-size: 13px; color: var(--series); }
+.back { display: inline-block; margin-bottom: 14px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+.head h1:focus { outline: none; }
+.head .record { font-size: 28px; }
+.breakdown { columns: 3 300px; column-gap: 16px; margin: 16px 0 24px; }
+.breakdown .card { break-inside: avoid; margin-bottom: 16px; }
+.one-team :is(th, td):nth-child(2) { display: none; }
+.section { margin-top: 24px; }
+.section h2 { margin-bottom: 4px; }
+.stats { display: block; font-size: 14px; }
+.stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-top: 1px solid var(--grid); }
+.stats div:first-child { border-top: 0; }
+.stats dd { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.stats dd span { display: block; font-weight: 400; color: var(--muted); }
 .record { font-size: 22px; font-weight: 650; white-space: nowrap; }
 .sub { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 .plot { position: relative; margin: 14px 0 10px; }
-svg { display: block; width: 100%; height: 170px; touch-action: pan-y; border-radius: 4px; }
+svg { display: block; width: 100%; touch-action: pan-y; border-radius: 4px; }
 svg:focus-visible, select:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
 svg text { font-size: 11px; fill: var(--muted); }
 svg .end { font-size: 12px; font-weight: 650; fill: var(--text); }
@@ -62,15 +84,18 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 </head>
 <body>
 <main>
-  <h1>Minnesota Sports Tracker</h1>
-  <p class="muted" id="status" role="status">Loading scores…</p>
-  <section class="cards" id="cards" aria-label="Teams"></section>
+  <div id="home">
+    <h1 tabindex="-1">Minnesota Sports Tracker</h1>
+    <p class="muted" id="status" role="status">Loading scores…</p>
+    <section class="cards" id="cards" aria-label="Teams"></section>
+  </div>
+  <div id="team" hidden></div>
   <section id="results" hidden>
     <div class="bar">
-      <h2>All results</h2>
-      <label>Team <select id="filter"><option value="">All teams</option></select></label>
+      <h2 id="results-title">All results</h2>
+      <label id="filter-label">Team <select id="filter"><option value="">All teams</option></select></label>
     </div>
-    <div class="scroll" tabindex="0" role="region" aria-label="All results table">
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="results-title">
       <table>
         <thead><tr><th>Date</th><th>Team</th><th>Result</th><th>Opponent</th><th>Win % after</th></tr></thead>
         <tbody id="rows"></tbody>
@@ -80,6 +105,8 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   <footer>
     Charts show win percentage after each game of the season; the dashed line is 50%.
     Overtime losses count as losses and ties as half a win. Preseason is left out. Times are Central.
+    Per-game and average leaders are players with enough games to qualify.
+    Leaders cover the regular season.
     <a href="https://github.com/NoahRassier/MN-Sports">Code and data on GitHub</a>.
     Not affiliated with ESPN or any team.
   </footer>
@@ -140,6 +167,7 @@ const toDate = iso => new Date(iso + "T12:00:00");
 const day = iso => toDate(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const percent = p => Math.round(p * 100) + "%";
 const versus = g => (g.home_away === "home" ? "vs " : "at ") + g.opponent;
+const slug = name => name.toLowerCase().replaceAll("'", "").replaceAll(" ", "-");
 const score = g => `${g.result} ${g.team_score}-${g.opp_score}` +
   (g.extra_time ? (g.team === "Twins" ? " (extras)" : " (OT)") : "");
 
@@ -154,7 +182,7 @@ function addWinPercent(games) {
   }
 }
 
-function drawChart(plot, games, name) {
+function drawChart(plot, games, name, height = 170) {
   const svg = shape(plot, "svg", { tabindex: 0, role: "img",
     "aria-label": `${name} win percentage by game, now ${percent(games.at(-1).pct)}. ` +
       "Use the left and right arrow keys to step through games." });
@@ -166,7 +194,9 @@ function drawChart(plot, games, name) {
 
   function draw() {
     width = plot.clientWidth;
-    const height = 170, left = 34, right = 42, top = 10, bottom = 24;
+    if (!width) return; // hidden view
+    svg.style.height = height + "px";
+    const left = 34, right = 42, top = 10, bottom = 24;
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const start = +toDate(games[0].date), end = +toDate(games.at(-1).date);
@@ -211,7 +241,7 @@ function drawChart(plot, games, name) {
     const side = point.x + 12 + room <= width ? point.x + 12 : point.x - 12 - room;
     tip.style.left = Math.max(0, Math.min(side, width - room)) + "px";
     // Sit on the side of the plot the line is not using
-    tip.style.top = (point.y > 78 ? 0 : 88) + "px";
+    tip.style.top = (point.y > 78 ? 0 : height - 82) + "px";
   }
   function clear() {
     selected = null;
@@ -240,29 +270,76 @@ function drawChart(plot, games, name) {
   draw();
 }
 
-function addCard(name, info, played) {
-  const card = make("article", null, "card");
-  $("cards").append(card);
-  const top = make("div", null, "top");
-  top.append(make("h2", name), make("span", info.record || "-", "record"));
-  const sub = make("div", null, "sub");
-  sub.append(make("span", info.standing), make("span", info.season));
+const seasonOf = played => played.filter(g => g.season === played.at(-1)?.season);
+
+function addChart(parent, name, played, height) {
   const plot = make("div", null, "plot");
-  card.append(top, sub, plot);
-
-  const last = played.at(-1);
-  const season = played.filter(g => g.season === last?.season);
-  if (season.length) drawChart(plot, season, name);
+  parent.append(plot);
+  const season = seasonOf(played);
+  if (season.length) drawChart(plot, season, name, height);
   else plot.append(make("p", "No games yet this season.", "muted"));
-
-  const facts = make("dl");
-  facts.append(make("dt", "Last"), make("dd", last ? `${score(last)} ${versus(last)}, ${day(last.date)}` : "-"),
-    make("dt", "Next"), make("dd", info.next_game || "None scheduled"));
-  card.append(facts);
 }
 
-function fillTable(games) {
-  const team = $("filter").value;
+function lastAndNext(info, played) {
+  const last = played.at(-1), facts = make("dl");
+  facts.append(make("dt", "Last"), make("dd", last ? `${score(last)} ${versus(last)}, ${day(last.date)}` : "-"),
+    make("dt", "Next"), make("dd", info.next_game || "None scheduled"));
+  return facts;
+}
+
+function addCard({ name, info, played }) {
+  const card = make("article", null, "card team");
+  $("cards").append(card);
+  const top = make("div", null, "top"), title = make("h2"), link = make("a", name);
+  link.href = "#" + slug(name);
+  title.append(link);
+  top.append(title, make("span", info.record || "-", "record"));
+  const sub = make("div", null, "sub");
+  sub.append(make("span", info.standing), make("span", info.season));
+  card.append(top, sub);
+  addChart(card, name, played);
+  card.append(lastAndNext(info, played), make("p", "Stats and leaders →", "more"));
+}
+
+function statCard(title, rows) {
+  const card = make("article", null, "card"), list = make("dl", null, "stats");
+  for (const { label, value, player } of rows) {
+    const row = make("div"), dd = make("dd", player ?? value);
+    if (player) dd.append(make("span", value));
+    row.append(make("dt", label), dd);
+    list.append(row);
+  }
+  card.append(make("h2", title), list);
+  return card;
+}
+
+function showTeam({ name, info, played, stats }) {
+  const view = $("team");
+  view.replaceChildren();
+  const back = make("a", "← All teams", "back"), head = make("div", null, "head"), title = make("h1", name);
+  back.href = "#";
+  title.tabIndex = -1;
+  head.append(title, make("span", info.record || "-", "record"));
+  const sub = make("p", [info.standing, info.season + " season"].filter(Boolean).join(", "), "muted");
+  const chart = make("article", null, "card section");
+  chart.append(make("h2", "Win percentage"));
+  view.append(back, head, sub, chart);
+  addChart(chart, name, played, 220);
+  chart.append(lastAndNext(info, played));
+
+  const grid = make("section", null, "breakdown");
+  grid.setAttribute("aria-label", `${name} season stats`);
+  if (stats) {
+    if (stats.leaders.length) grid.append(statCard("Player leaders", stats.leaders));
+    for (const group of stats.groups) grid.append(statCard(group.title, group.stats));
+    if (stats.season !== info.season) {
+      view.append(make("p", `Stats below are from the ${stats.season} season.`, "muted section"));
+    }
+  } else grid.append(make("p", "Season stats aren't available yet.", "muted"));
+  view.append(grid);
+}
+
+function fillTable(games, team) {
   $("rows").replaceChildren(...games.filter(g => !team || g.team === team).reverse().map(g => {
     const row = make("tr");
     row.append(make("td", `${day(g.date)}, ${g.date.slice(0, 4)}`), make("td", g.team),
@@ -272,21 +349,47 @@ function fillTable(games) {
 }
 
 async function main() {
-  const [teamText, gameText, dailyText] = await Promise.all(
-    ["teams.json", "data/games.csv", "data/daily_records.csv"].map(load));
-  const games = parseCSV(gameText), daily = parseCSV(dailyText);
+  const [teamText, gameText, dailyText, statsText] = await Promise.all([
+    ...["teams.json", "data/games.csv", "data/daily_records.csv"].map(load),
+    load("data/stats.json").catch(() => "{}"), // scores still work without stats
+  ]);
+  const games = parseCSV(gameText), daily = parseCSV(dailyText), stats = JSON.parse(statsText);
   addWinPercent(games);
-  for (const { name } of JSON.parse(teamText)) {
-    const info = daily.findLast(r => r.team === name);
-    if (!info) continue;
-    addCard(name, info, games.filter(g => g.team === name));
-    $("filter").append(new Option(name, name));
+  const teams = JSON.parse(teamText).map(({ name }) => ({
+    name, info: daily.findLast(r => r.team === name),
+    played: games.filter(g => g.team === name), stats: stats[name],
+  })).filter(t => t.info);
+  for (const team of teams) {
+    addCard(team);
+    $("filter").append(new Option(team.name, team.name));
   }
-  fillTable(games);
-  $("filter").addEventListener("change", () => fillTable(games));
+
+  let homeScroll = 0, current = null;
+  function route(moveFocus) {
+    const team = teams.find(t => "#" + slug(t.name) === location.hash) ?? null;
+    if (team && !current) homeScroll = lastHomeScroll;
+    $("home").hidden = !!team;
+    $("team").hidden = !team;
+    $("filter-label").hidden = !!team;
+    $("results-title").textContent = team ? `${team.name} results` : "All results";
+    document.title = (team ? team.name + " | " : "") + "Minnesota Sports Tracker";
+    if (team) showTeam(team);
+    fillTable(games, team ? team.name : $("filter").value);
+    document.querySelector(".scroll").scrollTop = 0;
+    $("results").classList.toggle("one-team", !!team);
+    if (moveFocus) (team ? $("team") : $("home")).querySelector("h1").focus({ preventScroll: true });
+    scrollTo(0, team ? 0 : homeScroll);
+    current = team;
+  }
+  // Remember where the reader was on the main page, for the way back
+  let lastHomeScroll = 0;
+  addEventListener("scroll", () => { if (!current) lastHomeScroll = scrollY; }, { passive: true });
+  addEventListener("hashchange", () => route(true));
+  $("filter").addEventListener("change", () => fillTable(games, $("filter").value));
   $("results").hidden = false;
   const updated = daily.at(-1).date;
-  $("status").textContent = `Updated ${day(updated)}, ${updated.slice(0, 4)}. ${games.length} games tracked.`;
+  $("status").textContent = `Updated ${day(updated)}, ${updated.slice(0, 4)}. ${games.length} games tracked. Pick a team for its stats.`;
+  route(false);
 }
 main().catch(error => {
   console.error(error);

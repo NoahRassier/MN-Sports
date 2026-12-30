@@ -75,5 +75,32 @@ class Storage(unittest.TestCase):
         self.assertEqual(tracker.streak([]), "-")
 
 
+class Stats(unittest.TestCase):
+    def test_groups_format_values_and_skip_missing_stats(self):
+        flat = tracker.flatten_stats({"stats": {"categories": [
+            {"name": "offensive", "stats": [{"name": "goals", "displayValue": "7"},
+                                            {"name": "shootingPct", "displayValue": "11.66"}]},
+        ]}})
+        groups = tracker.build_groups("hockey", flat, [{"opp_score": "1"}, {"opp_score": "2"}])
+        self.assertEqual(groups, [{"title": "Offense", "stats": [
+            {"label": "Goals per game", "value": "3.50"},
+            {"label": "Shooting percentage", "value": "11.7%"}]}])
+
+    def test_opponent_section_and_turnover_sign(self):
+        flat = tracker.flatten_stats({"stats": {}, "opponent": [
+            {"name": "scoring", "stats": [{"name": "totalPointsPerGame", "displayValue": "16.3"}]}]})
+        self.assertEqual(flat, {"opponent.scoring.totalPointsPerGame": "16.3"})
+        self.assertEqual(tracker.format_stat("3", "+", 0), "+3")
+        self.assertEqual(tracker.format_stat("-2", "+", 0), "-2")
+
+    def test_leaders_show_unqualified_top_scorer_separately(self):
+        entries = [{"displayValue": "18.8", "value": 18.8, "id": "Qualified"},
+                   {"displayValue": "33.2", "value": 33.2, "id": "Star"}]
+        rows = tracker.build_leaders(
+            "basketball", [{"name": "pointsPerGame", "leaders": entries}], lambda e: e["id"])
+        self.assertEqual([(r["player"], r["value"]) for r in rows],
+                         [("Qualified", "18.8"), ("Star", "33.2")])
+
+
 if __name__ == "__main__":
     unittest.main()
