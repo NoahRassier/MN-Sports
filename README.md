@@ -5,7 +5,7 @@ by a Python script running on GitHub Actions.
 
 **[See charts, team stats and player leaders](https://noahrassier.github.io/MN-Sports/)**
 
-**Last updated:** Dec 30, 2026
+**Last updated:** Dec 31, 2026
 
 ## Scoreboard
 
