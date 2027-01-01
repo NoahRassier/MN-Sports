@@ -289,15 +289,15 @@
           },
           {
             "label": "Field goals",
-            "value": "47.9%"
+            "value": "47.8%"
           },
           {
             "label": "3-pointers",
-            "value": "38.1%"
+            "value": "37.8%"
           },
           {
             "label": "Free throws",
-            "value": "67.9%"
+            "value": "67.3%"
           }
         ]
       },
@@ -306,15 +306,15 @@
         "stats": [
           {
             "label": "Rebounds per game",
-            "value": "46.6"
+            "value": "46.7"
           },
           {
             "label": "Assists per game",
-            "value": "26.1"
+            "value": "26.3"
           },
           {
             "label": "Turnovers per game",
-            "value": "15.2"
+            "value": "15.3"
           },
           {
             "label": "Assist-to-turnover ratio",
@@ -344,7 +344,7 @@
       {
         "label": "Points per game",
         "player": "LaMelo Ball",
-        "value": "18.8"
+        "value": "19.0"
       },
       {
         "label": "Points per game, too few games to qualify",
@@ -354,12 +354,12 @@
       {
         "label": "Rebounds per game",
         "player": "Rudy Gobert",
-        "value": "10.9"
+        "value": "11.1"
       },
       {
         "label": "Assists per game",
         "player": "LaMelo Ball",
-        "value": "6.4"
+        "value": "6.3"
       },
       {
         "label": "Steals per game",
