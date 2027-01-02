@@ -13,7 +13,7 @@ by a Python script running on GitHub Actions.
 |---|---|---|---|---|---|---|
 | **[Vikings](https://noahrassier.github.io/MN-Sports/#vikings)** | 2026 | 10-5 | 3rd in NFC North | L 10-17 vs Washington Commanders, Dec 26 | L2 | at New York Jets (Sun Jan 3, 12:00 PM CT) |
 | **[Twins](https://noahrassier.github.io/MN-Sports/#twins)** | 2026 | 77-85 | 3rd in AL Cent | W 6-4 vs Texas Rangers, Sep 27 | W1 | at Kansas City Royals (Thu Mar 25, 3:10 PM CT) |
-| **[Wild](https://noahrassier.github.io/MN-Sports/#wild)** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | at Pittsburgh Penguins (Fri Jan 1, 5:00 PM CT) |
+| **[Wild](https://noahrassier.github.io/MN-Sports/#wild)** | 2026-27 | 25-9-7 | 1st in Central Division | W 4-3 (OT) vs Vegas Golden Knights, Dec 28 | W1 | vs St. Louis Blues (Sat Jan 2, 6:00 PM CT) |
 | **[Timberwolves](https://noahrassier.github.io/MN-Sports/#timberwolves)** | 2026-27 | 22-13 | 1st in Northwest Division | L 114-123 vs Denver Nuggets, Dec 31 | L1 | at Indiana Pacers (Sat Jan 2, 6:00 PM CT) |
 | **[Gophers Football](https://noahrassier.github.io/MN-Sports/#gophers-football)** | 2026 | 6-7 | 9th in Big Ten | L 3-24 at UCF Knights, Dec 26 | L2 | None scheduled |
 | **[Gophers Men's Basketball](https://noahrassier.github.io/MN-Sports/#gophers-mens-basketball)** | 2026-27 | 10-4 | 14th in Big Ten | W 91-56 vs UTSA Roadrunners, Dec 29 | W3 | at Northwestern Wildcats (Sun Jan 3, 6:30 PM CT) |
