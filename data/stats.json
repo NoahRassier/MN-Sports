@@ -215,15 +215,15 @@
         "stats": [
           {
             "label": "Goals per game",
-            "value": "3.44"
+            "value": "3.48"
           },
           {
             "label": "Shots per game",
-            "value": "29.32"
+            "value": "29.38"
           },
           {
             "label": "Shooting percentage",
-            "value": "11.7%"
+            "value": "11.8%"
           },
           {
             "label": "Power-play goals",
@@ -236,15 +236,15 @@
         "stats": [
           {
             "label": "Goals against per game",
-            "value": "2.71"
+            "value": "2.69"
           },
           {
             "label": "Shots against per game",
-            "value": "24.98"
+            "value": "25.05"
           },
           {
             "label": "Save percentage",
-            "value": ".892"
+            "value": ".893"
           }
         ]
       }
@@ -258,12 +258,12 @@
       {
         "label": "Assists",
         "player": "Kirill Kaprizov",
-        "value": "35"
+        "value": "37"
       },
       {
         "label": "Points",
         "player": "Kirill Kaprizov",
-        "value": "58"
+        "value": "60"
       },
       {
         "label": "Plus/minus",
@@ -273,7 +273,7 @@
       {
         "label": "Save percentage",
         "player": "Jesper Wallstedt",
-        "value": ".904"
+        "value": ".905"
       }
     ]
   },
